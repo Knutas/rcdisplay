@@ -1,0 +1,107 @@
+[package]
+name = "rcdisplay"
+version = "1.0.0"
+license = "AGPL-3.0-only"
+edition = "2024"
+
+[[bin]]
+name = "RCDisplay"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+eframe = { version = "0.38", default-features = false, features = [
+    "default_fonts",
+    "glow",
+] }
+image = { version = "0.25", default-features = false, features = [
+    "rayon",
+    "bmp",
+    "gif",
+    "ico",
+    "jpeg",
+    "png",
+    "tiff",
+    "webp",
+] }
+rfd = "0.18"
+serde = { version = "1", features = ["derive"] }
+sevenz-rust2 = { version = "0.30", default-features = false, features = [
+    "bzip2",
+    "ppmd",
+] }
+trash = { version = "5", default-features = false, features = ["coinit_apartmentthreaded"] }
+unrar = "0.5"
+windows = { version = "0.101", features = [
+    "Win32_Graphics_Imaging",
+    "Win32_System_Com",
+    "Win32_Foundation",
+    "Win32_UI_Shell",
+] }
+yaml_serde = "0.10"
+zip = { version = "9", default-features = false, features = [
+    "bzip2",
+    "deflate-flate2-zlib-rs",
+    "deflate64",
+    "lzma",
+    "ppmd",
+    "xz",
+    "zstd",
+] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[lints.clippy]
+allow_attributes_without_reason = "warn"
+borrow_as_ptr = "warn"
+cast_lossless = "warn"
+clone_on_ref_ptr = "warn"
+dbg_macro = "warn"
+doc_markdown = "warn"
+exit = "warn"
+expect_used = "warn"
+get_unwrap = "warn"
+items_after_statements = "warn"
+map_unwrap_or = "warn"
+mem_forget = "warn"
+needless_pass_by_ref_mut = "warn"
+needless_pass_by_value = "warn"
+panic = "warn"
+redundant_clone = "warn"
+redundant_closure_for_method_calls = "warn"
+semicolon_if_nothing_returned = "warn"
+single_match_else = "warn"
+str_to_string = "warn"
+todo = "warn"
+tuple_array_conversions = "warn"
+unchecked_time_subtraction = "warn"
+undocumented_unsafe_blocks = "warn"
+unimplemented = "warn"
+unreachable = "warn"
+unused_self = "warn"
+unused_trait_names = "warn"
+unwrap_used = "warn"
+
+[lints.rust]
+rust_2018_idioms = "warn"
+trivial_casts = "warn"
+trivial_numeric_casts = "warn"
+unreachable_pub = "warn"
+unused_crate_dependencies = "warn"
+unused_import_braces = "warn"
+unused_lifetimes = "warn"
+unused_qualifications = "warn"
+
+[profile.dev]
+debug = "line-tables-only"
+incremental = true
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
